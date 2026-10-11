@@ -1,0 +1,31 @@
+# Operating System & Editor artifacts
+.DS_Store
+Thumbs.db
+*Zone.Identifier*
+.vscode/
+.idea/
+*.swp
+*~
+
+# ROS 2 build & install artifacts
+build/
+install/
+log/
+COLCON_IGNORE
+
+# PlatformIO build artifacts
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# CAD / SolidWorks temporary files
+*~$*
+~$*
+*.bak
+*.rar
+*.zip

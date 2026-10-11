@@ -1,0 +1,40 @@
+services:
+  drago-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: drago:dev
+    container_name: drago-dev-container
+    network_mode: host              # DDS discovery, ROS 2 nodes, and micro-ROS UDP
+    ipc: host                       # RViz / Fast DDS shared-memory transport
+    init: true
+    tty: true
+    stdin_open: true
+    working_dir: /drago_ws
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      # X11 and Wayland forwarding for RViz, rqt, and MoveIt Setup Assistant.
+      DISPLAY: ${DISPLAY:-}
+      WAYLAND_DISPLAY: ${WAYLAND_DISPLAY:-}
+      XDG_RUNTIME_DIR: ${XDG_RUNTIME_DIR:-/tmp}
+      QT_X11_NO_MITSHM: "1"
+      LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-0}
+      # Forward PulseAudio when GUI applications need sound.
+      PULSE_SERVER: unix:${XDG_RUNTIME_DIR:-/tmp}/pulse/native
+    volumes:
+      # The complete host workspace is the development workspace. Build outputs
+      # (build/, install/, and log/) therefore persist on the host.
+      - ./:/drago_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XDG_RUNTIME_DIR:-/tmp}:${XDG_RUNTIME_DIR:-/tmp}:rw
+      - /dev/dri:/dev/dri
+    #devices:
+      # Uncomment/add the matching device if Docker does not expose it by
+      # default on your host (for example: /dev/ttyUSB0:/dev/ttyUSB0).
+      #- /dev/ttyUSB0:/dev/ttyUSB0
+    group_add:
+      # Set DIALOUT_GID=$(getent group dialout | cut -d: -f3) if it differs.
+      - "${DIALOUT_GID:-20}"
+    restart: "no"

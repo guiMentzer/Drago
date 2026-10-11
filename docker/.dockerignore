@@ -1,0 +1,11 @@
+# Colcon and PlatformIO outputs are host-specific and need not enter the image.
+build/
+install/
+log/
+.pio/
+src/**/.pio/
+src/**/.vscode/
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
