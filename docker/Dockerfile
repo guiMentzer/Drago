@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1
 FROM ubuntu:24.04
 
 ARG ROS_DISTRO=jazzy
@@ -72,15 +72,19 @@ RUN source /opt/ros_deps/install/setup.bash \
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc \
     && echo "source install/setup.bash" >> ~/.bashrc
 
-# Add the helper header    
-RUN echo "echo ========================================================================" >> ~/.bashrc \
-    && echo "echo Drago Development Container" >> ~/.bashrc \
-    && echo "echo ------------------------------------------------------------------------" >> ~/.bashrc \
-    && echo "echo For developing, remember to build the source code inside the workspace:" >> ~/.bashrc \
-    && echo "echo \"--> colcon build --symlink-install --from-paths ros2\"" >> ~/.bashrc \
-    && echo "echo "--> source install/setup.bash"" >> ~/.bashrc \
-    && echo "echo ========================================================================" >> ~/.bashrc
-    
+RUN cat << 'EOF' >> ~/.bashrc
+
+echo "========================================================="
+echo "Drago Development Container "
+echo "------------------------------------------------------------------------"
+echo "For developing, remember to build the source code inside the workspace:"
+echo "--> colcon build --symlink-install --base-paths src --packages-ignore micro_ros_msgs "
+echo "--> source install/setup.bash"
+echo "------------------------------------------------------------------------"
+echo "To run the micro-ROS agent, use the following command:"
+echo "ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 921600"
+echo "========================================================="
+EOF
 
 COPY --chmod=755 docker/ros_entrypoint.sh /ros_entrypoint.sh
 ENTRYPOINT ["/ros_entrypoint.sh"]
