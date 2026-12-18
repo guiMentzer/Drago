@@ -8,7 +8,7 @@ This directory provides the containerized development environment for the **Drag
 
 - **ROS 2 Jazzy Desktop**: Pre-configured with official ROS 2 Jazzy packages.
 - **MoveIt 2 & MTC**: Complete planning frameworks and visualization plugins.
-- **micro-ROS Agent**: Built and ready to interface with the ESP32 microcontroller via serial or UDP.
+- **micro-ROS Agent**: Provided via official `microros/micro-ros-agent:jazzy` Compose sidecar services (`serial` and `udp` profiles).
 - **GUI Forwarding**: Supports RViz2 and MoveIt Setup Assistant over X11 and Wayland.
 - **Hardware Access**: Host networking, IPC shared-memory transport, and dialout permissions for USB-to-serial communication (`/dev/ttyUSB0`).
 - **Host Workspace Bind-Mount**: The repository is mounted directly into `/drago_ws`, so your build artifacts (`build/`, `install/`) and code edits persist on your host machine.
@@ -17,8 +17,7 @@ This directory provides the containerized development environment for the **Drag
 
 ## File Structure
 
-- `Dockerfile`: Multi-stage recipe installing system tools, ROS 2 Jazzy desktop, MoveIt packages, dependencies, and building the micro-ROS agent workspace.
-- `dependencies.repos`: VCS repos file for checking out the required micro-ROS packages.
+- `Dockerfile`: Recipe installing system tools, ROS 2 Jazzy desktop, MoveIt packages, and development dependencies.
 - `ros_entrypoint.sh`: Entrypoint script sourcing the ROS 2 environment and workspace overlays.
 - `.dockerignore`: Prevents local build directories and caches from bloating the Docker build context.
 
@@ -73,8 +72,12 @@ source install/setup.bash
 
 ### 5. Running the micro-ROS Agent
 
-Inside the container (with device access enabled):
+Start the profiled sidecar service from the host:
 
 ```bash
-ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 921600
+# USB Serial (/dev/ttyUSB0 @ 921600)
+docker compose --profile serial up -d micro-ros-agent-serial
+
+# Or Wi-Fi UDPv4 (port 8888)
+docker compose --profile udp up -d micro-ros-agent-udp
 ```

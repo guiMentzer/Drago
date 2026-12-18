@@ -57,7 +57,6 @@ https://github.com/user-attachments/assets/34009592-8adb-4513-a7bd-33d4de80e65d
 Drago/
 ├── docker/                      # Containerized ROS 2 Jazzy development environment
 │   ├── Dockerfile
-│   ├── dependencies.repos
 │   └── ros_entrypoint.sh
 ├── compose.yaml                 # Docker Compose configuration for instant setup
 │
@@ -188,10 +187,14 @@ ros2 launch drago_moveit_pkg demo.launch.py
 ---
 
 ### 3. Connect Physical Hardware (micro-ROS Agent)
-Start the serial agent bridge to communicate with the ESP32:
+Start the profiled micro-ROS Agent sidecar service from the host to communicate with the ESP32:
 
 ```bash
-ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 921600
+# USB Serial (/dev/ttyUSB0 @ 921600)
+docker compose --profile serial up -d micro-ros-agent-serial
+
+# Or Wi-Fi UDPv4 (port 8888)
+docker compose --profile udp up -d micro-ros-agent-udp
 ```
 
 ---

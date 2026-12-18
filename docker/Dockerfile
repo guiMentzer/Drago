@@ -38,39 +38,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       nano \
     && rm -rf /var/lib/apt/lists/*
 
-# rosdep is used for both the checked-out micro-ROS agent and this workspace.
-RUN rosdep init || true
-
-# Import micro-ROS from the declared/reviewable vcs manifest, rather than relying
-# on an unversioned package installed as a side effect of another dependency.
-COPY docker/dependencies.repos /tmp/dependencies.repos
-RUN mkdir -p /opt/ros_deps/src \
-    && vcs import /opt/ros_deps/src < /tmp/dependencies.repos \
-    && rosdep update \
-    && apt-get update \
-    && rosdep install --from-paths /opt/ros_deps/src --ignore-src -r -y \
-    && rm -rf /var/lib/apt/lists/* \
-    && source /opt/ros/jazzy/setup.bash \
-    && colcon build --merge-install \
-         --base-paths /opt/ros_deps/src \
-         --build-base /opt/ros_deps/build \
-         --install-base /opt/ros_deps/install \
-         --cmake-args -DCMAKE_BUILD_TYPE=Release
-         
+# Initialize rosdep for workspace dependency resolution inside the container.
+RUN rosdep init || true && rosdep update
 
 # The development workspace is deliberately not copied into the image. Compose
 # bind-mounts the host repository here, so builds and source changes stay there.
 WORKDIR /drago_ws
-         
-# Builds the micro-ROS agent
-RUN source /opt/ros_deps/install/setup.bash \
-    && ros2 run micro_ros_setup create_agent_ws.sh \
-    && ros2 run micro_ros_setup build_agent.sh  \
-    && source install/setup.bash 
 
 # Add ROS environment setup for interactive shells
 RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc \
-    && echo "source install/setup.bash" >> ~/.bashrc
+    && echo "[ -f /drago_ws/install/setup.bash ] && source /drago_ws/install/setup.bash" >> ~/.bashrc
 
 RUN cat << 'EOF' >> ~/.bashrc
 
@@ -78,11 +55,12 @@ echo "========================================================="
 echo "Drago Development Container "
 echo "------------------------------------------------------------------------"
 echo "For developing, remember to build the source code inside the workspace:"
-echo "--> colcon build --symlink-install --base-paths src --packages-ignore micro_ros_msgs "
+echo "--> colcon build --symlink-install --base-paths src"
 echo "--> source install/setup.bash"
 echo "------------------------------------------------------------------------"
-echo "To run the micro-ROS agent, use the following command:"
-echo "ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/ttyUSB0 -b 921600"
+echo "To run the micro-ROS agent (sidecar service from host):"
+echo "--> docker compose --profile serial up -d micro-ros-agent-serial"
+echo "--> docker compose --profile udp up -d micro-ros-agent-udp"
 echo "========================================================="
 EOF
 

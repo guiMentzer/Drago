@@ -33,3 +33,32 @@ services:
       - /dev/dri:/dev/dri
       - /dev:/dev
     restart: "no"
+
+  micro-ros-agent-serial:
+    image: microros/micro-ros-agent:jazzy
+    container_name: drago-microros-agent-serial
+    profiles: ["serial"]
+    network_mode: host
+    ipc: host
+    privileged: true
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+    volumes:
+      - /dev:/dev
+    command: serial --dev ${MICROROS_SERIAL_DEV:-/dev/ttyUSB0} -b ${MICROROS_SERIAL_BAUD:-921600} -v4
+    restart: "no"
+
+  micro-ros-agent-udp:
+    image: microros/micro-ros-agent:jazzy
+    container_name: drago-microros-agent-udp
+    profiles: ["udp"]
+    network_mode: host
+    ipc: host
+    environment:
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
+      ROS_LOCALHOST_ONLY: "0"
+      RMW_IMPLEMENTATION: ${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+    command: udp4 --port ${MICROROS_UDP_PORT:-8888} -v4
+    restart: "no"

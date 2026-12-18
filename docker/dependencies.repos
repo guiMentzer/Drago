@@ -1,7 +1,0 @@
-# Third-party ROS sources required by this workspace.
-# Imported by the Dockerfile into /opt/ros_deps/src.
-repositories:
-  micro_ros_agent:
-    type: git
-    url: https://github.com/micro-ROS/micro_ros_setup.git
-    version: jazzy
