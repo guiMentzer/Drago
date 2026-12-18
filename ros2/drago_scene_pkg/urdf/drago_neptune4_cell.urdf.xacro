@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+  Cell wrapper URDF for Drago mounted on the Elegoo Neptune 4.
+
+  Adds massless fixed frames `world -> neptune4_base -> base_link` directly into
+  the robot URDF (populated from neptune4_cell.yaml by neptune4_cell.launch.py)
+  so that:
+    1. MoveIt's RobotModel planning frame is `world`, matching RViz's Fixed Frame.
+    2. RViz interactive marker feedback and MoveIt IK share the exact same frame
+       (avoiding the 90-deg / offset mismatch when Fixed Frame != model_frame).
+    3. The printer's feet stay cleanly on RViz's Z = 0 plane while Drago sits
+       elevated on top of the printer's base.
+    4. KDL gets a massless root link (`world`) instead of warning about base_link inertia.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="Drago">
+  <xacro:arg name="world_frame" default="world" />
+  <xacro:arg name="printer_frame" default="neptune4_base" />
+  <xacro:arg name="printer_x" default="0.0" />
+  <xacro:arg name="printer_y" default="0.0" />
+  <xacro:arg name="printer_z" default="0.0" />
+  <xacro:arg name="printer_yaw" default="0.0" />
+  <xacro:arg name="drago_x" default="-0.181" />
+  <xacro:arg name="drago_y" default="-0.120" />
+  <xacro:arg name="drago_z" default="0.062" />
+  <xacro:arg name="drago_yaw" default="-1.57079632679" />
+  <xacro:arg
+    name="initial_positions_file"
+    default="$(find drago_moveit_pkg)/config/initial_positions.yaml"
+  />
+
+  <link name="$(arg world_frame)" />
+  <link name="$(arg printer_frame)" />
+
+  <joint name="world_to_neptune4_base" type="fixed">
+    <parent link="$(arg world_frame)" />
+    <child link="$(arg printer_frame)" />
+    <origin
+      xyz="$(arg printer_x) $(arg printer_y) $(arg printer_z)"
+      rpy="0 0 $(arg printer_yaw)"
+    />
+  </joint>
+
+  <joint name="neptune4_base_to_drago" type="fixed">
+    <parent link="$(arg printer_frame)" />
+    <child link="base_link" />
+    <origin
+      xyz="$(arg drago_x) $(arg drago_y) $(arg drago_z)"
+      rpy="0 0 $(arg drago_yaw)"
+    />
+  </joint>
+
+  <!-- Import Drago URDF and ros2_control description -->
+  <xacro:include filename="$(find drago_description_pkg)/urdf/drago.urdf" />
+  <xacro:include filename="$(find drago_moveit_pkg)/config/Drago.ros2_control.xacro" />
+  <xacro:Drago_ros2_control
+    name="DragoSystem"
+    initial_positions_file="$(arg initial_positions_file)"
+  />
+</robot>

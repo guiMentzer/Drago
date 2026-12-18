@@ -166,7 +166,7 @@ private:
             RCLCPP_ERROR(this->get_logger(), "Movimento abortado.");          break;
           case rclcpp_action::ResultCode::CANCELED:
             RCLCPP_WARN(this->get_logger(),  "Movimento cancelado.");         break;
-          default:
+          
             RCLCPP_ERROR(this->get_logger(), "Resultado desconhecido.");      break;
         }
       };

@@ -1,0 +1,39 @@
+neptune4_scene_node:
+  ros__parameters:
+    # TF tree:  world -> neptune4_base -> base_link (Drago)
+    # RViz Fixed Frame is "world" so the Neptune 4 feet rest at Z = 0.0.
+    world_frame: "world"
+    printer_frame: "neptune4_base"
+    robot_base_frame: "base_link"
+
+    # TF 1: world -> neptune4_base (meters & degrees)
+    # Keeps the printer's rubber feet squarely on RViz's Z = 0 plane.
+    printer_x: 0.0
+    printer_y: 0.0
+    printer_z: 0.0
+    printer_yaw_deg: 0.0
+
+    # TF 2: neptune4_base -> base_link (Drago mounted ON TOP of the printer's base)
+    # Front-left corner (opposite the front-right touchscreen), as close as possible
+    # to the sliding PEI bed (left bed edge at X = -0.1175 m, base top at Z = 0.060 m):
+    #   - drago_x = -0.181 m  -> Drago's +0.060 m front base ear clears bed by 3.5 mm across full Y travel
+    #   - drago_y = -0.120 m  -> aligned with presented bed center (bed_y_mm = 225), inside front base edge
+    #   - drago_z =  0.062 m  -> seated on top of the printer's base (2 mm FCL clearance)
+    #   - drago_yaw_deg = -90.0 -> Drago's +Y forward reach points +X across the bed
+    drago_x: -0.181
+    drago_y: -0.120
+    drago_z: 0.062
+    drago_yaw_deg: -90.0
+
+    # Initial Klipper axis coordinates (mm) — also updatable live via /neptune4/axis_position
+    toolhead_x_mm: 112.5    # 0..225 mm (112.5 = center)
+    bed_y_mm: 225.0         # 0..225 mm (225.0 = presented forward toward Drago)
+    gantry_z_mm: 160.0      # 0..265 mm (nozzle height above PEI surface)
+
+    # Scene extras
+    include_workbench: true
+    include_spool: true
+    spawn_sample_part: true
+    sample_part_x_mm: 112.5
+    sample_part_y_mm: 112.5
+    sample_part_size: [0.055, 0.038, 0.022]   # ~ESP32 case size (m)

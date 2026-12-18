@@ -12,41 +12,34 @@ endif()
 
 # ── Dependencies ──────────────────────────────────────────────────────────────
 find_package(ament_cmake REQUIRED)
+
 find_package(rclcpp REQUIRED)
+
 find_package(moveit_task_constructor_core REQUIRED)
 find_package(moveit_task_constructor_visualization REQUIRED)
 find_package(moveit_ros_planning_interface REQUIRED)
+
 find_package(moveit_core REQUIRED)
 find_package(moveit_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 
-# ── Executables ───────────────────────────────────────────────────────────────
+# ── Executable ────────────────────────────────────────────────────────────────
 add_executable(task_example src/task_example.cpp)
+
+# ── Ect.? ───────────────────────────────────────────────────────────────────
 target_include_directories(task_example
-  PRIVATE ${moveit_task_constructor_core_INCLUDE_DIRS}
-)
+  PRIVATE ${moveit_task_constructor_core_INCLUDE_DIRS})
+
 target_link_libraries(task_example
   rclcpp::rclcpp
   moveit_task_constructor_core::moveit_task_constructor_core
   moveit_task_constructor_core::moveit_task_constructor_core_stages
-)
-
-add_executable(stages_example src/stages_example.cpp)
-target_include_directories(stages_example
-  PRIVATE ${moveit_task_constructor_core_INCLUDE_DIRS}
-)
-target_link_libraries(stages_example
-  rclcpp::rclcpp
-  moveit_task_constructor_core::moveit_task_constructor_core
-  moveit_task_constructor_core::moveit_task_constructor_core_stages
-)
+) 
 
 # ── Install ───────────────────────────────────────────────────────────────────
 install(
-  TARGETS
-    task_example
-    stages_example
-  DESTINATION lib/${PROJECT_NAME}
+TARGETS task_example
+DESTINATION lib/${PROJECT_NAME}
 )
 
 # ── Tests ─────────────────────────────────────────────────────────────────────

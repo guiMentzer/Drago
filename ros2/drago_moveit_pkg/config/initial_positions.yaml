@@ -1,11 +1,11 @@
-# Default initial positions for Drago's ros2_control fake system
+# Default initial positions for Drago's ros2_control fake system (STANDBY POSITION)
 
 initial_positions:
-  Effector_joint: 0
-  Elbow_joint: 0
-  Left_Claw_joint: 0
-  Right_Claw_joint: 0
-  Shoulder_joint: 0
-  Waist_joint: 0
-  Wrist_1_joint: 0
-  Wrist_2_joint: 0
+  Effector_joint: 0.0
+  Elbow_joint: 0.120
+  Left_Claw_joint: 0.0
+  Right_Claw_joint: 0.0
+  Shoulder_joint: -0.074
+  Waist_joint: -0.382
+  Wrist_1_joint: 0.0
+  Wrist_2_joint: 0.0

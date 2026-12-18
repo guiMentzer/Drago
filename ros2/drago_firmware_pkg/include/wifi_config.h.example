@@ -1,0 +1,14 @@
+#ifndef WIFI_CONFIG_H
+#define WIFI_CONFIG_H
+
+// Copy this file to include/wifi_config.h and fill in your local network credentials.
+// include/wifi_config.h is listed in .gitignore so credentials are not committed.
+
+#define WIFI_SSID     "YOUR_WIFI_SSID"
+#define WIFI_PASSWORD "YOUR_WIFI_PASSWORD"
+
+// IPv4 address of the host running `micro_ros_agent udp4 --port 8888`
+#define AGENT_IP_ADDR 192, 168, 100, 42
+#define AGENT_PORT    8888
+
+#endif  // WIFI_CONFIG_H

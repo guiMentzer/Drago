@@ -40,6 +40,14 @@
         <joint name="Wrist_1_joint" value="0"/>
         <joint name="Wrist_2_joint" value="0"/>
     </group_state>
+    <group_state name="STANDBY POSITION" group="arm">
+        <joint name="Effector_joint" value="0"/>
+        <joint name="Elbow_joint" value="0.120"/>
+        <joint name="Shoulder_joint" value="-0.074"/>
+        <joint name="Waist_joint" value="-0.382"/>
+        <joint name="Wrist_1_joint" value="0"/>
+        <joint name="Wrist_2_joint" value="0"/>
+    </group_state>
     <group_state name="PICK POSITION" group="arm">
         <joint name="Effector_joint" value="0"/>
         <joint name="Elbow_joint" value="0.003"/>
